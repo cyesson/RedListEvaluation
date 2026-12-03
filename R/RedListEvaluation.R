@@ -65,7 +65,7 @@ GetFinalEvaluation<-function(dl){
         if(final.category=="LC"){
             final.criteria <- stringr::str_replace(final.criteria, "; D2", "")
             # if this is LC only based on D2 then its not really an evaluation
-            if(trim(final.criteria)=="D2"){
+            if(lava::trim(final.criteria)=="D2"){
                 final.category<-"DD"
                 final.criteria==""
             }
