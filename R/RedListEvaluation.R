@@ -169,7 +169,7 @@ GetUTMProj <- function(coords){
 #' data(Alaria)
 #' a2c <- EvaluateA2c(Alaria)
 #' @export
-EvaluateA2c<-function(df, StartYear=NA, EndYear=NA, AssessmentYears=10){
+EvaluateA2c<-function(df, StartYear=NA, EndYear=NA, AssessmentYears=10, A2c.MinYears=5){
 
     A2c.Threshold<-c(-Inf,-0.8,-0.5,-0.3,-0.25,Inf)
     A2c.Category<-c("CR","EN","VU","NT","LC")
@@ -281,6 +281,14 @@ EvaluateA2c<-function(df, StartYear=NA, EndYear=NA, AssessmentYears=10){
         } 
     }
 
+    ## check if we have the minimum number of years required for non DD evaluation
+    if(sum(!is.na(odf$AOO))<A2c.MinYears){
+        A2c.AOO<-"DD"
+    }
+    if(sum(!is.na(odf$EOO))<A2c.MinYears){
+        A2c.EOO<-"DD"
+    }
+    
     return(list(Data=odf,
                 AOO=list(A2c=as.character(A2c.AOO),
                          Area.AllTime=AOO.AllTime,
@@ -580,7 +588,7 @@ EvaluateA2b<-function(df, StartYear=NA, EndYear=NA, AssessmentYears=10, MinGrids
 #' all <- EvaluateAllCriteria(Alaria)
 #' @export
 EvaluateAllCriteria<-function(df, StartYear=NA, EndYear=NA, AssessmentYears=10,
-                         A2b.MinGrids=5, D2.MinObs=1, B.MinObs=3){
+                         A2b.MinGrids=5, D2.MinObs=1, B.MinObs=3, A2c.MinYears=5){
 
     # find all criteria and return as a list
     A2b<-EvaluateA2b(df, StartYear=StartYear, EndYear=EndYear, AssessmentYears=AssessmentYears,
